@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Coast Grand Prix — a make.fun racing game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #10182a;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: radial-gradient(ellipse at 50% 30%, #2a3550 0%, #10182a 70%);
+  }
+  canvas {
+    display: block;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+  }
+  #status, #err {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Sunset Coast Grand Prix racing game"></canvas>
+</div>
+<p id="status" aria-live="polite"></p>
+<p id="err"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
